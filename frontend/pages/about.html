@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - ShopeEasy</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
+    <style>
+      /* Additional styles for about page */
+      .about-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4rem 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .about-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .about-hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        position: relative;
+      }
+
+      .about-hero p {
+        font-size: 1.3rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .mission-vision {
+        padding: 4rem 0;
+        background: #f8f9fa;
+        position: relative;
+      }
+
+      .mission-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 2rem;
+      }
+
+      .mission-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mission-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(52, 152, 219, 0.1),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .mission-card:hover::before {
+        left: 100%;
+      }
+
+      .mission-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .mission-card i {
+        font-size: 3rem;
+        color: #3498db;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .mission-card:hover i {
+        transform: scale(1.2) rotate(5deg);
+        color: #2980b9;
+      }
+
+      .mission-card h3 {
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+        transition: color 0.3s ease;
+      }
+
+      .mission-card:hover h3 {
+        color: #3498db;
+      }
+
+      .team-section {
+        padding: 4rem 0;
+        background: white;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .team-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+      }
+
+      .team-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #3498db, #9b59b6, #e74c3c);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+      }
+
+      .team-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .team-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .team-image {
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .team-image::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.1));
+      }
+
+      .team-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+
+      .team-card:hover .team-image img {
+        transform: scale(1.1);
+      }
+
+      .team-info {
+        padding: 1.5rem;
+        position: relative;
+      }
+
+      .team-info h4 {
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+        transition: color 0.3s ease;
+      }
+
+      .team-card:hover .team-info h4 {
+        color: #3498db;
+      }
+
+      .team-info .position {
+        color: #3498db;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: block;
+        transition: color 0.3s ease;
+      }
+
+      .team-social {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+        transform: translateY(20px);
+        opacity: 0;
+        transition: all 0.4s ease;
+      }
+
+      .team-card:hover .team-social {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .team-social a {
+        width: 35px;
+        height: 35px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #7f8c8d;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .team-social a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: #3498db;
+        transition: left 0.3s ease;
+        z-index: -1;
+      }
+
+      .team-social a:hover::before {
+        left: 0;
+      }
+
+      .team-social a:hover {
+        background: #3498db;
+        color: white;
+        transform: scale(1.2) rotate(360deg);
+      }
+
+      .values-section {
+        padding: 4rem 0;
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .values-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(52, 152, 219, 0.1) 0%,
+          transparent 70%
+        );
+        animation: pulse 8s ease-in-out infinite;
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+        position: relative;
+      }
+
+      .value-card {
+        text-align: center;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .value-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(52, 152, 219, 0.1),
+          transparent
+        );
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+      }
+
+      .value-card:hover::before {
+        transform: translateX(100%);
+      }
+
+      .value-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .value-card i {
+        font-size: 3rem;
+        color: #3498db;
+        margin-bottom: 1.5rem;
+        transition: all 0.4s ease;
+      }
+
+      .value-card:hover i {
+        transform: scale(1.2) rotateY(180deg);
+        color: #ffd700;
+      }
+
+      .value-card h4 {
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        transition: color 0.3s ease;
+      }
+
+      .value-card:hover h4 {
+        color: #ffd700;
+      }
+
+      .timeline-section {
+        padding: 4rem 0;
+        background: #f8f9fa;
+        position: relative;
+      }
+
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 2rem auto 0;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(to bottom, #3498db, #9b59b6, #e74c3c);
+        border-radius: 2px;
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 3rem;
+        width: 45%;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.6s ease;
+      }
+
+      .timeline-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .timeline-item:nth-child(odd) {
+        left: 0;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 55%;
+      }
+
+      .timeline-content {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        position: relative;
+        transition: all 0.4s ease;
+        border-left: 4px solid #3498db;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content {
+        border-left: none;
+        border-right: 4px solid #9b59b6;
+      }
+
+      .timeline-content::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        width: 20px;
+        height: 20px;
+        background: #3498db;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 0 0 4px #3498db;
+        transition: all 0.4s ease;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content::before {
+        right: -52px;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content::before {
+        left: -52px;
+        background: #9b59b6;
+        box-shadow: 0 0 0 4px #9b59b6;
+      }
+
+      .timeline-item:hover .timeline-content::before {
+        transform: scale(1.3);
+        box-shadow: 0 0 0 6px #3498db, 0 0 20px rgba(52, 152, 219, 0.5);
+      }
+
+      .timeline-item:nth-child(even):hover .timeline-content::before {
+        box-shadow: 0 0 0 6px #9b59b6, 0 0 20px rgba(155, 89, 182, 0.5);
+      }
+
+      .timeline-content:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .timeline-year {
+        font-weight: 700;
+        color: #3498db;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+      }
+
+      .timeline-item:nth-child(even) .timeline-year {
+        color: #9b59b6;
+      }
+
+      .timeline-content:hover .timeline-year {
+        color: #e74c3c;
+      }
+
+      .contact-section {
+        padding: 4rem 0;
+        background: white;
+        position: relative;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 2rem;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-radius: 15px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .contact-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(52, 152, 219, 0.1),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .contact-item:hover::before {
+        left: 100%;
+      }
+
+      .contact-item:hover {
+        transform: translateX(15px) scale(1.02);
+        background: white;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-item i {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        transition: all 0.4s ease;
+        flex-shrink: 0;
+      }
+
+      .contact-item:hover i {
+        transform: scale(1.1) rotate(10deg);
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+      }
+
+      .contact-form {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        border: 1px solid #f1f2f6;
+      }
+
+      .contact-form:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .contact-form .form-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+
+      .contact-form label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        outline: none;
+        border-color: #3498db;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .contact-form textarea {
+        height: 120px;
+        resize: vertical;
+      }
+
+      /* Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.7;
+        }
+      }
+
+      @keyframes slideInFromLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-100px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInFromRight {
+        from {
+          opacity: 0;
+          transform: translateX(100px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Animation classes */
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .animate-slide-left {
+        animation: slideInFromLeft 0.8s ease-out;
+      }
+
+      .animate-slide-right {
+        animation: slideInFromRight 0.8s ease-out;
+      }
+
+      .animate-fade-up {
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .animate-bounce-in {
+        animation: bounceIn 0.8s ease-out;
+      }
+
+      /* Staggered animations */
+      .mission-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .mission-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .mission-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      .team-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .team-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .team-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .team-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      .value-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .value-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .value-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .value-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      .contact-item:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .contact-item:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .contact-item:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .contact-item:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      @media (max-width: 768px) {
+        .about-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .timeline::before {
+          left: 30px;
+        }
+
+        .timeline-item {
+          width: calc(100% - 80px);
+          left: 80px !important;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before,
+        .timeline-item:nth-child(even) .timeline-content::before {
+          left: -52px;
+        }
+
+        .contact-item:hover {
+          transform: translateX(5px) scale(1.01);
+        }
+      }
+
+      /* Loading animation */
+      .loading-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 3px;
+        background: linear-gradient(90deg, #3498db, #9b59b6, #e74c3c);
+        z-index: 9999;
+        transition: width 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Bar -->
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="nav-logo">ShopeEasy</h1>
+        <div class="nav-links">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="#" id="loginLink" class="nav-link">Login</a>
+          <a href="#" id="registerLink" class="nav-link">Register</a>
+          <a href="#" id="dashboardLink" class="nav-link" style="display: none"
+            >Dashboard</a
+          >
+          <a href="#" id="logoutLink" class="nav-link" style="display: none"
+            >Logout</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+      <div class="container">
+        <h1 class="animate-fade-up">About ShopeEasy</h1>
+        <p class="animate-fade-up" style="animation-delay: 0.2s">
+          Revolutionizing e-commerce through innovation, trust, and exceptional
+          customer experiences
+        </p>
+      </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="animate-slide-left">Our Mission & Vision</h2>
+          <p class="animate-slide-left" style="animation-delay: 0.1s">
+            Driving the future of online commerce
+          </p>
+        </div>
+        <div class="mission-grid">
+          <div class="mission-card animate-fade-up">
+            <i class="fas fa-bullseye"></i>
+            <h3>Our Mission</h3>
+            <p>
+              To create a seamless, secure, and innovative e-commerce platform
+              that empowers businesses and delights customers through
+              cutting-edge technology and exceptional service.
+            </p>
+          </div>
+          <div class="mission-card animate-fade-up">
+            <i class="fas fa-eye"></i>
+            <h3>Our Vision</h3>
+            <p>
+              To become the world's most trusted and comprehensive e-commerce
+              ecosystem, connecting millions of buyers and sellers while setting
+              new standards for digital commerce.
+            </p>
+          </div>
+          <div class="mission-card animate-fade-up">
+            <i class="fas fa-handshake"></i>
+            <h3>Our Values</h3>
+            <p>
+              Innovation, Integrity, Customer-Centricity, Collaboration, and
+              Excellence guide every decision we make and every service we
+              provide.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="timeline-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="animate-slide-right">Our Journey</h2>
+          <p class="animate-slide-right" style="animation-delay: 0.1s">
+            From startup to industry leader
+          </p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item" id="timeline-1">
+            <div class="timeline-content">
+              <div class="timeline-year">2020</div>
+              <h4>Company Founded</h4>
+              <p>
+                ShopeEasy was born with a vision to transform online shopping
+                experiences for both customers and sellers.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item" id="timeline-2">
+            <div class="timeline-content">
+              <div class="timeline-year">2021</div>
+              <h4>Platform Launch</h4>
+              <p>
+                Successfully launched our multi-role e-commerce platform with
+                100+ registered sellers and 1,000+ products.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item" id="timeline-3">
+            <div class="timeline-content">
+              <div class="timeline-year">2022</div>
+              <h4>Rapid Growth</h4>
+              <p>
+                Expanded to 10,000+ active users and introduced advanced
+                features like real-time messaging and order tracking.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item" id="timeline-4">
+            <div class="timeline-content">
+              <div class="timeline-year">2023</div>
+              <h4>Innovation Milestone</h4>
+              <p>
+                Launched AI-powered recommendations and mobile-first responsive
+                design, reaching 50,000+ users.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item" id="timeline-5">
+            <div class="timeline-content">
+              <div class="timeline-year">2024</div>
+              <h4>Market Leadership</h4>
+              <p>
+                Became a trusted name in e-commerce with 100,000+ users and
+                recognition as the fastest-growing platform.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="animate-slide-left">Meet Our Team</h2>
+          <p class="animate-slide-left" style="animation-delay: 0.1s">
+            The brilliant minds behind ShopeEasy
+          </p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card animate-fade-up">
+            <div class="team-image">
+              <img
+                src="https://media.istockphoto.com/id/1473820230/photo/smiling-asian-businessman-looking-aside-at-the-empty-space-holding-a-tablet.jpg?s=2048x2048&w=is&k=20&c=8YfQ1HWF9Gejk2SkRVjD4iRP1ceNQ9-0Dn8VrWuxgH4="
+                alt="CEO"
+              />
+            </div>
+            <div class="team-info">
+              <h4>Sarah Johnson</h4>
+              <span class="position">CEO & Founder</span>
+              <p>
+                Visionary leader with 15+ years in e-commerce and technology
+                innovation.
+              </p>
+              <div class="team-social">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="team-card animate-fade-up">
+            <div class="team-image">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=300&fit=crop"
+                alt="CTO"
+              />
+            </div>
+            <div class="team-info">
+              <h4>Michael Chen</h4>
+              <span class="position">Chief Technology Officer</span>
+              <p>
+                Tech expert specializing in scalable architecture and innovative
+                solutions.
+              </p>
+              <div class="team-social">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="team-card animate-fade-up">
+            <div class="team-image">
+              <img
+                src="https://media.istockphoto.com/id/2229590882/photo/portrait-of-successful-businessman.jpg?s=2048x2048&w=is&k=20&c=yv_MTFykJqt3Dny9LiikQYBXqhh94A4OqH0OR6R2VUo="
+                alt="COO"
+              />
+            </div>
+            <div class="team-info">
+              <h4>Emily Rodriguez</h4>
+              <span class="position">Chief Operations Officer</span>
+              <p>
+                Operations specialist focused on delivering exceptional customer
+                experiences.
+              </p>
+              <div class="team-social">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="team-card animate-fade-up">
+            <div class="team-image">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop"
+                alt="CMO"
+              />
+            </div>
+            <div class="team-info">
+              <h4>David Kim</h4>
+              <span class="position">Chief Marketing Officer</span>
+              <p>
+                Marketing strategist driving brand growth and customer
+                engagement.
+              </p>
+              <div class="team-social">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="animate-fade-up">Our Core Values</h2>
+          <p class="animate-fade-up" style="animation-delay: 0.1s">
+            The principles that guide everything we do
+          </p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card animate-fade-up">
+            <i class="fas fa-lightbulb"></i>
+            <h4>Innovation</h4>
+            <p>
+              Constantly pushing boundaries to deliver cutting-edge solutions
+              and features.
+            </p>
+          </div>
+          <div class="value-card animate-fade-up">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Trust & Security</h4>
+            <p>
+              Building reliable platforms with top-tier security and data
+              protection.
+            </p>
+          </div>
+          <div class="value-card animate-fade-up">
+            <i class="fas fa-users"></i>
+            <h4>Customer First</h4>
+            <p>
+              Every decision is made with our customers' best interests in mind.
+            </p>
+          </div>
+          <div class="value-card animate-fade-up">
+            <i class="fas fa-chart-line"></i>
+            <h4>Excellence</h4>
+            <p>
+              Striving for perfection in every aspect of our service and
+              platform.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="animate-slide-right">Get In Touch</h2>
+          <p class="animate-slide-right" style="animation-delay: 0.1s">
+            We'd love to hear from you
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item animate-fade-up">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <h4>Our Office</h4>
+                <p>123 Commerce Street<br />Business District, BD 12345</p>
+              </div>
+            </div>
+            <div class="contact-item animate-fade-up">
+              <i class="fas fa-phone"></i>
+              <div>
+                <h4>Phone Number</h4>
+                <p>+1 (555) 123-4567<br />+1 (555) 987-6543</p>
+              </div>
+            </div>
+            <div class="contact-item animate-fade-up">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <h4>Email Address</h4>
+                <p>hello@shopeasy.com<br />support@shopeasy.com</p>
+              </div>
+            </div>
+            <div class="contact-item animate-fade-up">
+              <i class="fas fa-clock"></i>
+              <div>
+                <h4>Working Hours</h4>
+                <p>Monday - Friday: 9AM - 6PM<br />Saturday: 10AM - 4PM</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form animate-fade-up">
+            <h3>Send us a Message</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required />
+              </div>
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i>
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <h3>ShopeEasy</h3>
+            <p>
+              Your trusted online marketplace for quality products and seamless
+              shopping experience.
+            </p>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li>
+              <a href="../index.html#productsPreview">Featured Products</a>
+            </li>
+            <li>
+              <a href="../index.html#upcomingProducts">Upcoming Products</a>
+            </li>
+            <li><a href="../index.html#productReviews">Customer Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Service</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Subscribe to get special offers and updates</p>
+          <div class="newsletter-form">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="newsletter-input"
+            />
+            <button
+              type="submit"
+              class="newsletter-btn"
+              title="Subscribe"
+              aria-label="Subscribe"
+            >
+              <i class="fas fa-paper-plane" aria-hidden="true"></i>
+              <span class="visually-hidden">Subscribe</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-container">
+          <p>&copy; 2024 ShopeEasy. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 800,
+        easing: "ease-in-out",
+        once: true,
+        mirror: false,
+      });
+
+      // Loading animation
+      window.addEventListener("load", function () {
+        const loadingBar = document.getElementById("loadingBar");
+        loadingBar.style.width = "100%";
+        setTimeout(() => {
+          loadingBar.style.opacity = "0";
+          setTimeout(() => {
+            loadingBar.remove();
+          }, 300);
+        }, 500);
+      });
+
+      // Timeline animation on scroll
+      function checkTimeline() {
+        const timelineItems = document.querySelectorAll(".timeline-item");
+
+        timelineItems.forEach((item, index) => {
+          const rect = item.getBoundingClientRect();
+          const isVisible =
+            rect.top <= window.innerHeight * 0.8 && rect.bottom >= 0;
+
+          if (isVisible) {
+            setTimeout(() => {
+              item.classList.add("visible");
+            }, index * 200);
+          }
+        });
+      }
+
+      // Contact form handling
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Get form data
+          const formData = new FormData(this);
+          const name = formData.get("name");
+          const email = formData.get("email");
+
+          // Show success message with animation
+          const button = this.querySelector("button");
+          const originalText = button.innerHTML;
+          button.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+          button.style.background = "#27ae60";
+
+          setTimeout(() => {
+            button.innerHTML = originalText;
+            button.style.background = "";
+            alert(
+              `Thank you ${name}! Your message has been sent successfully. We'll get back to you at ${email} within 24 hours.`
+            );
+          }, 2000);
+
+          // Reset form
+          this.reset();
+        });
+
+      // Check authentication status
+      document.addEventListener("DOMContentLoaded", function () {
+        const userData = localStorage.getItem("userData");
+        const loginLink = document.getElementById("loginLink");
+        const registerLink = document.getElementById("registerLink");
+        const dashboardLink = document.getElementById("dashboardLink");
+        const logoutLink = document.getElementById("logoutLink");
+
+        if (userData) {
+          const user = JSON.parse(userData);
+          loginLink.style.display = "none";
+          registerLink.style.display = "none";
+          dashboardLink.style.display = "block";
+          logoutLink.style.display = "block";
+          dashboardLink.textContent = `${
+            user.role.charAt(0).toUpperCase() + user.role.slice(1)
+          } Dashboard`;
+        }
+
+        // Logout functionality
+        logoutLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          localStorage.removeItem("authToken");
+          localStorage.removeItem("userData");
+          window.location.href = "../index.html";
+        });
+
+        // Dashboard navigation
+        dashboardLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          const user = JSON.parse(localStorage.getItem("userData"));
+          switch (user.role) {
+            case "admin":
+              window.location.href = "admin-dashboard.html";
+              break;
+            case "seller":
+              window.location.href = "seller-dashboard.html";
+              break;
+            case "service":
+              window.location.href = "service-dashboard.html";
+              break;
+            default:
+              window.location.href = "customer-dashboard.html";
+          }
+        });
+
+        // Initial timeline check
+        checkTimeline();
+
+        // Check timeline on scroll
+        window.addEventListener("scroll", checkTimeline);
+      });
+
+      // Add hover effects to all interactive elements
+      document.addEventListener("DOMContentLoaded", function () {
+        const interactiveElements = document.querySelectorAll(
+          ".mission-card, .team-card, .value-card, .contact-item, .contact-form"
+        );
+
+        interactiveElements.forEach((element) => {
+          element.addEventListener("mouseenter", function () {
+            this.style.zIndex = "10";
+          });
+
+          element.addEventListener("mouseleave", function () {
+            this.style.zIndex = "";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

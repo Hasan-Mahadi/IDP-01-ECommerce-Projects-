@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - E-Commerce App</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">E-Commerce - Customer Dashboard</h1>
+            <div class="nav-links">
+                <span id="userWelcome"></span>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard-placeholder">
+            <h2>Customer Dashboard</h2>
+            <p>This is the customer dashboard. Full functionality would be implemented here.</p>
+            <div class="dashboard-features">
+                <div class="feature-item">
+                    <h3>Browse Products</h3>
+                    <p>View and search all available products</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Manage Orders</h3>
+                    <p>Track your order history and status</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Message Support</h3>
+                    <p>Communicate with service representatives</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="goBack()">Back to Home</button>
+        </div>
+    </main>
+
+    <script>
+        // Check if user is logged in
+        const userData = localStorage.getItem('userData');
+        if (!userData) {
+            window.location.href = '../index.html';
+        } else {
+            const user = JSON.parse(userData);
+            if (user.role !== 'customer') {
+                window.location.href = '../index.html';
+            }
+            document.getElementById('userWelcome').textContent = `Welcome, ${user.firstName}!`;
+        }
+        
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userData');
+            window.location.href = '../index.html';
+        });
+        
+        function goBack() {
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

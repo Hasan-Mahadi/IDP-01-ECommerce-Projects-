@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - E-Commerce App</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">E-Commerce</h1>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="#" class="nav-link active">Login</a>
+                <a href="register.html" class="nav-link">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="auth-container">
+            <div class="auth-form">
+                <h2>Login to Your Account</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username or Email:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                <div id="loginMessage" class="message"></div>
+                <p class="auth-link">
+                    Don't have an account? <a href="register.html">Register here</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import Auth from '../js/auth.js';
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const credentials = {
+                username: formData.get('username'),
+                password: formData.get('password')
+            };
+
+            const auth = new Auth();
+            const messageElement = document.getElementById('loginMessage');
+            
+            try {
+                messageElement.textContent = 'Logging in...';
+                messageElement.className = 'message info';
+                
+                await auth.login(credentials);
+                
+                messageElement.textContent = 'Login successful! Redirecting...';
+                messageElement.className = 'message success';
+                
+                // Redirect based on user role
+                setTimeout(() => {
+                    const userData = JSON.parse(localStorage.getItem('userData'));
+                    switch(userData.role) {
+                        case 'admin':
+                            window.location.href = 'admin-dashboard.html';
+                            break;
+                        case 'seller':
+                            window.location.href = 'seller-dashboard.html';
+                            break;
+                        case 'service':
+                            window.location.href = 'service-dashboard.html';
+                            break;
+                        default:
+                            window.location.href = 'customer-dashboard.html';
+                    }
+                }, 1000);
+                
+            } catch (error) {
+                messageElement.textContent = error.message;
+                messageElement.className = 'message error';
+            }
+        });
+    </script>
+</body>
+</html>

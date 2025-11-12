@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - E-Commerce App</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">E-Commerce - Admin</h1>
+            <div class="nav-links">
+                <span id="userWelcome" class="nav-welcome"></span>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <h3>Admin Dashboard</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#overview" class="nav-link active" data-section="overview">Overview</a></li>
+                    <li><a href="#users" class="nav-link" data-section="users">User Management</a></li>
+                    <li><a href="#products" class="nav-link" data-section="products">Product Management</a></li>
+                    <li><a href="#orders" class="nav-link" data-section="orders">Order Management</a></li>
+                    <li><a href="#messages" class="nav-link" data-section="messages">Messages</a></li>
+                    <li><a href="#reports" class="nav-link" data-section="reports">System Reports</a></li>
+                    <li><a href="#settings" class="nav-link" data-section="settings">System Settings</a></li>
+                </ul>
+            </aside>
+
+            <div class="dashboard-content">
+                <!-- Overview Section -->
+                <section id="overview" class="section active">
+                    <h2>Admin Dashboard Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Users</h3>
+                            <p id="totalUsers">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Products</h3>
+                            <p id="totalProducts">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Orders</h3>
+                            <p id="totalOrders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Revenue</h3>
+                            <p id="totalRevenue">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>User Registration Trend</h3>
+                            <div id="userChart" class="chart-placeholder">
+                                <!-- User chart will be implemented here -->
+                                <p>User registration chart</p>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Sales Overview</h3>
+                            <div id="salesChart" class="chart-placeholder">
+                                <!-- Sales chart will be implemented here -->
+                                <p>Sales chart visualization</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent System Activity</h3>
+                        <div id="recentActivity" class="activity-list">
+                            <!-- Recent activity will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users Section -->
+                <section id="users" class="section">
+                    <h2>User Management</h2>
+                    <div class="section-actions">
+                        <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                        <label for="userRoleFilter" class="sr-only">Filter users by role</label>
+                        <select id="userRoleFilter" class="filter-select" title="Filter users by role" aria-label="Filter users by role">
+                            <option value="">All Roles</option>
+                            <option value="admin">Admin</option>
+                            <option value="seller">Seller</option>
+                            <option value="customer">Customer</option>
+                            <option value="service">Service</option>
+                        </select>
+                        <button id="refreshUsers" class="btn btn-secondary">Refresh</button>
+                    </div>
+                    <div id="usersList" class="users-table">
+                        <!-- Users will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="products" class="section">
+                    <h2>Product Management</h2>
+                    <div class="section-actions">
+                        <input type="text" id="productSearch" placeholder="Search products..." class="search-input">
+                        <label for="productCategoryFilter" class="sr-only">Filter products by category</label>
+                        <select id="productCategoryFilter" class="filter-select" title="Filter products by category" aria-label="Filter products by category">
+                            <option value="">All Categories</option>
+                        </select>
+                        <button id="refreshProducts" class="btn btn-secondary">Refresh</button>
+                    </div>
+                    <div id="productsList" class="products-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders" class="section">
+                    <h2>Order Management</h2>
+                    <div class="order-filters">
+                        <select id="orderStatusFilter" class="filter-select" title="Filter orders by status" aria-label="Filter orders by status">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="assigned">Assigned</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                        <input type="text" id="orderSearch" placeholder="Search orders..." class="search-input">
+                    </div>
+                    <div id="ordersList" class="orders-table">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Messages Section -->
+                <section id="messages" class="section">
+                    <h2>System Messages</h2>
+                    <div class="messages-container">
+                        <div class="conversations-list">
+                            <h4>All Conversations</h4>
+                            <div id="conversationsList">
+                                <!-- Conversations will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="messages-view">
+                            <div id="selectedConversation">
+                                <p>Select a conversation to view messages</p>
+                            </div>
+                            <div class="message-compose">
+                                <textarea id="newMessage" placeholder="Type your message..." rows="3"></textarea>
+                                <button id="sendMessageBtn" class="btn btn-primary">Send Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="reports" class="section">
+                    <h2>System Reports</h2>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Sales Report</h3>
+                            <div id="salesReport" class="report-content">
+                                <!-- Sales report will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>User Activity</h3>
+                            <div id="userActivityReport" class="report-content">
+                                <!-- User activity report will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>System Performance</h3>
+                            <div id="performanceReport" class="report-content">
+                                <!-- Performance report will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="section">
+                    <h2>System Settings</h2>
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3>Application Settings</h3>
+                            <form id="appSettingsForm">
+                                <div class="form-group">
+                                    <label for="appName">Application Name:</label>
+                                    <input type="text" id="appName" name="appName" value="E-Commerce App">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminEmail">Admin Email:</label>
+                                    <input type="email" id="adminEmail" name="adminEmail" value="admin@ecommerce.com">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Settings</button>
+                            </form>
+                        </div>
+                        <div class="setting-card">
+                            <h3>System Maintenance</h3>
+                            <div class="maintenance-actions">
+                                <button id="clearCacheBtn" class="btn btn-secondary">Clear Cache</button>
+                                <button id="backupDbBtn" class="btn btn-secondary">Backup Database</button>
+                                <button id="systemLogsBtn" class="btn btn-secondary">View System Logs</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- User Management Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">User Management</h3>
+            <div id="modalContent">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/admin-dashboard.js"></script>
+</body>
+</html>

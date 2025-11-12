@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopeEasy - Your Trusted E-Commerce Platform</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar animate-fade-in-down">
+      <div class="nav-container">
+        <h1 class="nav-logo">ShopeEasy</h1>
+        <div class="nav-links">
+          <a href="#" id="loginLink" class="nav-link">Login</a>
+          <a href="#" id="registerLink" class="nav-link">Register</a>
+          <a href="#" id="dashboardLink" class="nav-link" style="display: none"
+            >Dashboard</a
+          >
+          <a href="#" id="logoutLink" class="nav-link" style="display: none"
+            >Logout</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Professional Carousel Banner -->
+    <section class="hero-carousel">
+      <div class="carousel-container">
+        <div class="carousel-slides">
+          <!-- Slide 1 -->
+          <div class="carousel-slide active" data-slide="1">
+            <div class="slide-content">
+              <div class="slide-text">
+                <h2 class="slide-title">
+                  Summer Sale <span class="highlight">50% OFF</span>
+                </h2>
+                <p class="slide-description">
+                  Discover amazing deals on electronics, fashion, and home
+                  essentials. Limited time offer!
+                </p>
+                <div class="slide-buttons">
+                  <button
+                    class="btn btn-primary"
+                    onclick="app.showPage('loginPage')"
+                  >
+                    Shop Now
+                  </button>
+                  <button
+                    class="btn btn-outline"
+                    onclick="app.showPage('registerPage')"
+                  >
+                    Join Today
+                  </button>
+                </div>
+              </div>
+              <div class="slide-image">
+                <img
+                  src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=600&h=400&fit=crop"
+                  alt="Summer Sale"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide" data-slide="2">
+            <div class="slide-content">
+              <div class="slide-text">
+                <h2 class="slide-title">
+                  New Arrivals <span class="highlight">Just In</span>
+                </h2>
+                <p class="slide-description">
+                  Explore the latest trends in technology and fashion. Be the
+                  first to get them!
+                </p>
+                <div class="slide-buttons">
+                  <button
+                    class="btn btn-primary"
+                    onclick="app.showPage('loginPage')"
+                  >
+                    Explore New
+                  </button>
+                  <button
+                    class="btn btn-outline"
+                    onclick="app.showPage('registerPage')"
+                  >
+                    Become Seller
+                  </button>
+                </div>
+              </div>
+              <div class="slide-image">
+                <img
+                  src="https://media.istockphoto.com/id/2203911891/photo/optimization-of-procurement-or-purchasing-product-order-and-service-solution-crm-customer.jpg?s=2048x2048&w=is&k=20&c=HKlAO-agHSM7CZAMe2dg-teOEphaBgWTYQwh-vDPVgs="
+                  alt="New Arrivals"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide" data-slide="3">
+            <div class="slide-content">
+              <div class="slide-text">
+                <h2 class="slide-title">
+                  Free Shipping <span class="highlight">Worldwide</span>
+                </h2>
+                <p class="slide-description">
+                  Enjoy free shipping on all orders above $50. Fast delivery
+                  guaranteed!
+                </p>
+                <div class="slide-buttons">
+                  <button
+                    class="btn btn-primary"
+                    onclick="app.showPage('loginPage')"
+                  >
+                    Start Shopping
+                  </button>
+                  <button
+                    class="btn btn-outline"
+                    onclick="app.showPage('registerPage')"
+                  >
+                    Learn More
+                  </button>
+                </div>
+              </div>
+              <div class="slide-image">
+                <img
+                  src="https://media.istockphoto.com/id/1249219777/photo/shopping-online-concept-parcel-or-paper-cartons-with-a-shopping-cart-logo-in-a-trolley-on-a.jpg?s=2048x2048&w=is&k=20&c=RjYs5hYBJddTuiIhHokANVdvVfh89yl1YRCIxheJkzw="
+                  alt="Free Shipping"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <button
+          class="carousel-control prev"
+          onclick="moveSlide(-1)"
+          aria-label="Previous slide"
+        >
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button
+          class="carousel-control next"
+          onclick="moveSlide(1)"
+          aria-label="Next slide"
+        >
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-indicators">
+          <button
+            class="indicator active"
+            data-slide="1"
+            onclick="goToSlide(0)"
+            aria-label="Go to slide 1"
+          ></button>
+          <button
+            class="indicator"
+            data-slide="2"
+            onclick="goToSlide(1)"
+            aria-label="Go to slide 2"
+          ></button>
+          <button
+            class="indicator"
+            data-slide="3"
+            onclick="goToSlide(2)"
+            aria-label="Go to slide 3"
+          ></button>
+        </div>
+
+        <!-- Countdown Timer for Sale -->
+        <div class="countdown-timer">
+          <div class="timer-content">
+            <span class="timer-label">Sale Ends In:</span>
+            <div class="timer-display">
+              <div class="timer-unit">
+                <span class="timer-number" id="days">02</span>
+                <span class="timer-label">Days</span>
+              </div>
+              <div class="timer-unit">
+                <span class="timer-number" id="hours">12</span>
+                <span class="timer-label">Hours</span>
+              </div>
+              <div class="timer-unit">
+                <span class="timer-number" id="minutes">45</span>
+                <span class="timer-label">Minutes</span>
+              </div>
+              <div class="timer-unit">
+                <span class="timer-number" id="seconds">30</span>
+                <span class="timer-label">Seconds</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main id="mainContent">
+      <div class="container">
+        <div id="landingPage" class="page active">
+          <!-- Features Section -->
+          <div class="features-section scroll-animate">
+            <h2 class="animate-fade-in-up">Why Choose ShopeEasy?</h2>
+            <p class="animate-fade-in-up">
+              Experience the future of online shopping with our multi-role
+              platform
+            </p>
+
+            <div class="features stagger-animate">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3>For Customers</h3>
+                <p>
+                  Browse thousands of products, enjoy secure payments, and fast
+                  delivery
+                </p>
+                <button
+                  class="btn btn-primary"
+                  onclick="app.showPage('loginPage')"
+                >
+                  Start Shopping
+                </button>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3>For Sellers</h3>
+                <p>
+                  Reach millions of customers, manage inventory, and grow your
+                  business
+                </p>
+                <button
+                  class="btn btn-primary"
+                  onclick="app.showPage('loginPage')"
+                >
+                  Sell Products
+                </button>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-headset"></i>
+                </div>
+                <h3>For Service</h3>
+                <p>
+                  Coordinate orders, ensure quality, and provide excellent
+                  customer support
+                </p>
+                <button
+                  class="btn btn-primary"
+                  onclick="app.showPage('loginPage')"
+                >
+                  Join Service Team
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Products Section -->
+          <div id="productsPreview" class="products-preview  scroll-animate">
+            <div class="section-header">
+             <h3 class="animate-fade-in-up">Featured Products</h3>
+        <p class="animate-fade-in-up">Handpicked items just for you</p>
+            </div>
+            <div id="featuredProducts" class="products-grid">
+              <div class="loading">Loading products...</div>
+            </div>
+          </div>
+
+          <!-- Upcoming Products Section -->
+          <section id="upcomingProducts" class="upcoming-section scroll-animate">
+            <div class="section-header">
+              <h3 class="animate-fade-in-up">Coming Soon</h3>
+        <p class="animate-fade-in-up">Get ready for these exciting new products</p>
+
+            </div>
+            <div class="upcoming-grid stagger-animate">
+              <div class="upcoming-card">
+                <div class="upcoming-badge">Coming Soon</div>
+                <div class="upcoming-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=300&fit=crop"
+                    alt="Smart Home Device"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="upcoming-content">
+                  <h4>Smart Home Hub Pro</h4>
+                  <p>Next-generation home automation with AI assistant</p>
+                  <div class="upcoming-meta">
+                    <span class="release-date">
+                      <i class="fas fa-calendar-alt"></i>
+                      Launch: Dec 15, 2024
+                    </span>
+                    <span class="interest-count">
+                      <i class="fas fa-heart"></i>
+                      2.4K interested
+                    </span>
+                  </div>
+                  <button
+                    class="btn btn-notify"
+                    onclick="showNotificationForm('Smart Home Hub Pro')"
+                  >
+                    <i class="fas fa-bell"></i>
+                    Notify Me
+                  </button>
+                </div>
+              </div>
+
+              <div class="upcoming-card">
+                <div class="upcoming-badge">Pre-Order</div>
+                <div class="upcoming-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=300&fit=crop"
+                    alt="Wireless Earbuds"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="upcoming-content">
+                  <h4>Quantum Wireless Earbuds</h4>
+                  <p>8K sound quality with 40hr battery life</p>
+                  <div class="upcoming-meta">
+                    <span class="release-date">
+                      <i class="fas fa-calendar-alt"></i>
+                      Available: Nov 30, 2024
+                    </span>
+                    <span class="interest-count">
+                      <i class="fas fa-heart"></i>
+                      1.8K interested
+                    </span>
+                  </div>
+                  <button class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i>
+                    Pre-Order Now
+                  </button>
+                </div>
+              </div>
+
+              <div class="upcoming-card">
+                <div class="upcoming-badge">New Tech</div>
+                <div class="upcoming-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=300&fit=crop"
+                    alt="Smart Watch"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="upcoming-content">
+                  <h4>HealthTrack Pro Watch</h4>
+                  <p>Advanced health monitoring with ECG & SpO2</p>
+                  <div class="upcoming-meta">
+                    <span class="release-date">
+                      <i class="fas fa-calendar-alt"></i>
+                      Launch: Jan 10, 2024
+                    </span>
+                    <span class="interest-count">
+                      <i class="fas fa-heart"></i>
+                      3.1K interested
+                    </span>
+                  </div>
+                  <button
+                    class="btn btn-notify"
+                    onclick="showNotificationForm('HealthTrack Pro Watch')"
+                  >
+                    <i class="fas fa-bell"></i>
+                    Notify Me
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Product Reviews Section -->
+          <section id="productReviews" class="reviews-section  scroll-animate">
+            <div class="section-header">
+               <h3 class="animate-fade-in-up">Customer Reviews</h3>
+        <p class="animate-fade-in-up">What our customers say about us</p>
+            </div>
+            <div class="reviews-container stagger-animate">
+              <div class="reviews-stats">
+                <div class="overall-rating">
+                  <div class="rating-score">
+                    <span class="score">4.8</span>
+                    <span class="out-of">/5.0</span>
+                  </div>
+                  <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </div>
+                  <p>Based on 2,847 reviews</p>
+                </div>
+                <div class="rating-bars">
+                  <div class="rating-bar">
+                    <span>5 Stars</span>
+                    <div class="bar">
+                      <div class="fill" style="width: 78%"></div>
+                    </div>
+                    <span>78%</span>
+                  </div>
+                  <div class="rating-bar">
+                    <span>4 Stars</span>
+                    <div class="bar">
+                      <div class="fill" style="width: 15%"></div>
+                    </div>
+                    <span>15%</span>
+                  </div>
+                  <div class="rating-bar">
+                    <span>3 Stars</span>
+                    <div class="bar">
+                      <div class="fill" style="width: 4%"></div>
+                    </div>
+                    <span>4%</span>
+                  </div>
+                  <div class="rating-bar">
+                    <span>2 Stars</span>
+                    <div class="bar">
+                      <div class="fill" style="width: 2%"></div>
+                    </div>
+                    <span>2%</span>
+                  </div>
+                  <div class="rating-bar">
+                    <span>1 Star</span>
+                    <div class="bar">
+                      <div class="fill" style="width: 1%"></div>
+                    </div>
+                    <span>1%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="reviews-grid">
+                <div class="review-card">
+                  <div class="review-header">
+                    <div class="reviewer">
+                      <img
+                        src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
+                        alt="Sarah Johnson"
+                        class="reviewer-avatar"
+                      />
+                      <div class="reviewer-info">
+                        <h5>Sarah Johnson</h5>
+                        <div class="stars">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="review-date">2 days ago</span>
+                  </div>
+                  <p class="review-text">
+                    "Amazing shopping experience! The product quality exceeded
+                    my expectations and delivery was super fast. Will definitely
+                    shop again!"
+                  </p>
+                  <div class="review-product">
+                    <span>Purchased: Wireless Headphones</span>
+                  </div>
+                </div>
+
+                <div class="review-card">
+                  <div class="review-header">
+                    <div class="reviewer">
+                      <img
+                        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
+                        alt="Mike Chen"
+                        class="reviewer-avatar"
+                      />
+                      <div class="reviewer-info">
+                        <h5>Mike Chen</h5>
+                        <div class="stars">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star-half-alt"></i>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="review-date">1 week ago</span>
+                  </div>
+                  <p class="review-text">
+                    "Great platform for sellers! The dashboard is intuitive and
+                    customer support is very helpful. My business has grown 200%
+                    since joining."
+                  </p>
+                  <div class="review-product">
+                    <span>Seller Account</span>
+                  </div>
+                </div>
+
+                <div class="review-card">
+                  <div class="review-header">
+                    <div class="reviewer">
+                      <img
+                        src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
+                        alt="Emily Davis"
+                        class="reviewer-avatar"
+                      />
+                      <div class="reviewer-info">
+                        <h5>Emily Davis</h5>
+                        <div class="stars">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="review-date">3 weeks ago</span>
+                  </div>
+                  <p class="review-text">
+                    "The service team resolved my issue within hours!
+                    Professional and efficient. This is how customer service
+                    should be done."
+                  </p>
+                  <div class="review-product">
+                    <span>Service Experience</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- About Section -->
+          <section id="aboutSection" class="about-section scroll-animate">
+            <div class="about-container">
+              <div class="about-content stagger-animate">
+                <div class="about-text">
+                  <h3>About ShopeEasy</h3>
+                  <p>
+                    ShopeEasy is revolutionizing the e-commerce experience by
+                    creating a seamless platform that connects customers,
+                    sellers, and service providers in one unified ecosystem.
+                  </p>
+
+                  <div class="about-features">
+                    <div class="about-feature">
+                      <i class="fas fa-rocket"></i>
+                      <div>
+                        <h5>Fast & Reliable</h5>
+                        <p>
+                          Lightning-fast delivery with 99.9% uptime guarantee
+                        </p>
+                      </div>
+                    </div>
+                    <div class="about-feature">
+                      <i class="fas fa-shield-alt"></i>
+                      <div>
+                        <h5>Secure Platform</h5>
+                        <p>Bank-level security for all transactions and data</p>
+                      </div>
+                    </div>
+                    <div class="about-feature">
+                      <i class="fas fa-users"></i>
+                      <div>
+                        <h5>Community Driven</h5>
+                        <p>Built for and by our amazing community of users</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="about-stats">
+                    <div class="stat">
+                      <span class="stat-number">50K+</span>
+                      <span class="stat-label">Happy Customers</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number">5K+</span>
+                      <span class="stat-label">Trusted Sellers</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number">100K+</span>
+                      <span class="stat-label">Products Listed</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number">24/7</span>
+                      <span class="stat-label">Customer Support</span>
+                    </div>
+                  </div>
+
+                  <button class="btn btn-primary" onclick="openAboutPage()">
+                    Learn More About Us
+                    <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+
+                <div class="about-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1758599543121-90a7b360bc2d?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="ShopeEasy Team"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page">
+          <div class="auth-form">
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+              <div class="form-group">
+                <label for="loginUsername">Username or Email:</label>
+                <input
+                  type="text"
+                  id="loginUsername"
+                  name="username"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password:</label>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Login to ShopeEasy
+              </button>
+            </form>
+            <p id="loginError" class="error-message"></p>
+            <div class="demo-accounts">
+              <h4>Quick Demo Access:</h4>
+              <div
+                class="demo-account"
+                onclick="fillDemoLogin('admin', 'password123')"
+              >
+                <i class="fas fa-user-shield"></i> Admin: admin / password123
+              </div>
+              <div
+                class="demo-account"
+                onclick="fillDemoLogin('seller1', 'password123')"
+              >
+                <i class="fas fa-store"></i> Seller: seller1 / password123
+              </div>
+              <div
+                class="demo-account"
+                onclick="fillDemoLogin('customer1', 'password123')"
+              >
+                <i class="fas fa-shopping-bag"></i> Customer: customer1 /
+                password123
+              </div>
+              <div
+                class="demo-account"
+                onclick="fillDemoLogin('service1', 'password123')"
+              >
+                <i class="fas fa-headset"></i> Service: service1 / password123
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="page">
+          <div class="auth-form">
+            <h2>Join ShopeEasy Today</h2>
+            <form id="registerForm">
+              <div class="form-group">
+                <label for="regUsername">Username:</label>
+                <input type="text" id="regUsername" name="username" required />
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email:</label>
+                <input type="email" id="regEmail" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Password:</label>
+                <input
+                  type="password"
+                  id="regPassword"
+                  name="password"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="regFirstName">First Name:</label>
+                <input
+                  type="text"
+                  id="regFirstName"
+                  name="firstName"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="regLastName">Last Name:</label>
+                <input type="text" id="regLastName" name="lastName" required />
+              </div>
+              <div class="form-group">
+                <label for="regPhone">Phone:</label>
+                <input type="tel" id="regPhone" name="phone" />
+              </div>
+              <div class="form-group">
+                <label for="regAddress">Address:</label>
+                <textarea id="regAddress" name="address"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="regRole">I want to:</label>
+                <select id="regRole" name="role">
+                  <option value="customer">Shop as Customer</option>
+                  <option value="seller">Sell as Merchant</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Create Account
+              </button>
+            </form>
+            <p id="registerError" class="error-message"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeNotificationModal()"
+          >&times;</span
+        >
+        <h3>Get Notified</h3>
+        <p>
+          We'll email you when <span id="productName"></span> becomes available
+        </p>
+        <form id="notificationForm">
+          <div class="form-group">
+            <label for="notifyEmail">Your Email:</label>
+            <input
+              type="email"
+              id="notifyEmail"
+              required
+              placeholder="Enter your email"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Notify Me</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Professional Footer -->
+    <footer class="footer  animate-fade-in-up">
+      <div class="footer-container">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <h3>ShopeEasy</h3>
+            <p>
+              Your trusted online marketplace for quality products and seamless
+              shopping experience.
+            </p>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="app.showPage('landingPage')">Home</a></li>
+
+            <li><a href="#productsPreview">Featured </a></li>
+            <li><a href="#upcomingProducts">Upcoming </a></li>
+            <li><a href="#productReviews">Reviews</a></li>
+            <li><a href="#aboutSection">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Service</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="openAboutPage()">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Subscribe to get special offers and updates</p>
+          <div class="newsletter-form">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="newsletter-input"
+            />
+            <button
+              type="submit"
+              class="newsletter-btn"
+              title="Subscribe"
+              aria-label="Subscribe"
+            >
+              <i class="fas fa-paper-plane" aria-hidden="true"></i>
+              <span class="visually-hidden">Subscribe</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-container">
+          <p>&copy; 2024 ShopeEasy. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+      // Carousel functionality
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".carousel-slide");
+      const indicators = document.querySelectorAll(".indicator");
+      let slideInterval;
+
+      function showSlide(n) {
+        slides.forEach((slide) => slide.classList.remove("active"));
+        indicators.forEach((indicator) => indicator.classList.remove("active"));
+
+        currentSlide = (n + slides.length) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+        indicators[currentSlide].classList.add("active");
+      }
+
+      function moveSlide(n) {
+        showSlide(currentSlide + n);
+        resetTimer();
+      }
+
+      function goToSlide(n) {
+        showSlide(n);
+        resetTimer();
+      }
+
+      function resetTimer() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => moveSlide(1), 5000);
+      }
+
+      function startCarousel() {
+        slideInterval = setInterval(() => moveSlide(1), 5000);
+      }
+
+      // Countdown Timer
+      function updateCountdown() {
+        const days = document.getElementById("days");
+        const hours = document.getElementById("hours");
+        const minutes = document.getElementById("minutes");
+        const seconds = document.getElementById("seconds");
+
+        // Set target date (2 days from now)
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 2);
+        targetDate.setHours(12, 0, 0, 0);
+
+        function update() {
+          const now = new Date().getTime();
+          const distance = targetDate - now;
+
+          const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const h = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          );
+          const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+          days.textContent = d.toString().padStart(2, "0");
+          hours.textContent = h.toString().padStart(2, "0");
+          minutes.textContent = m.toString().padStart(2, "0");
+          seconds.textContent = s.toString().padStart(2, "0");
+
+          if (distance < 0) {
+            clearInterval(countdownTimer);
+            document.querySelector(".countdown-timer").style.display = "none";
+          }
+        }
+
+        update();
+        const countdownTimer = setInterval(update, 1000);
+      }
+
+      // Notification Modal
+      function showNotificationForm(productName) {
+        document.getElementById("productName").textContent = productName;
+        document.getElementById("notificationModal").style.display = "block";
+      }
+
+      function closeNotificationModal() {
+        document.getElementById("notificationModal").style.display = "none";
+      }
+
+      // // About Page Navigation
+      // function openAboutPage() {
+      //   // In a real application, this would navigate to about.html
+      //   // For demo, we'll show an alert
+      //   alert(
+      //     "About page would open here! In a real application, this would navigate to about.html with detailed company information, team members, mission, vision, and contact details."
+      //   );
+      // }
+      function openAboutPage() {
+        window.location.href = "pages/about.html";
+      }
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        startCarousel();
+        updateCountdown();
+
+        // Notification form handler
+        document
+          .getElementById("notificationForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = document.getElementById("notifyEmail").value;
+            const productName =
+              document.getElementById("productName").textContent;
+            alert(
+              `Thank you! We'll notify you at ${email} when ${productName} becomes available.`
+            );
+            closeNotificationModal();
+            this.reset();
+          });
+
+        // Close modal when clicking outside
+        document
+          .getElementById("notificationModal")
+          .addEventListener("click", function (e) {
+            if (e.target === this) {
+              closeNotificationModal();
+            }
+          });
+      });
+
+      // Pause carousel on hover
+      document
+        .querySelector(".carousel-container")
+        .addEventListener("mouseenter", () => {
+          clearInterval(slideInterval);
+        });
+
+      document
+        .querySelector(".carousel-container")
+        .addEventListener("mouseleave", () => {
+          startCarousel();
+        });
+    </script>
+  </body>
+</html>

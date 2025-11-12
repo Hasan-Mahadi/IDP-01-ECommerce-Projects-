@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - E-Commerce App</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">E-Commerce - Seller</h1>
+            <div class="nav-links">
+                <span id="userWelcome" class="nav-welcome"></span>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <h3>Seller Dashboard</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#overview" class="nav-link active" data-section="overview">Overview</a></li>
+                    <li><a href="#products" class="nav-link" data-section="products">My Products</a></li>
+                    <li><a href="#add-product" class="nav-link" data-section="add-product">Add Product</a></li>
+                    <li><a href="#orders" class="nav-link" data-section="orders">Orders</a></li>
+                    <li><a href="#messages" class="nav-link" data-section="messages">Messages</a></li>
+                    <li><a href="#analytics" class="nav-link" data-section="analytics">Analytics</a></li>
+                </ul>
+            </aside>
+
+            <div class="dashboard-content">
+                <!-- Overview Section -->
+                <section id="overview" class="section active">
+                    <h2>Seller Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Products</h3>
+                            <p id="totalProducts">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Orders</h3>
+                            <p id="totalOrders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Pending Orders</h3>
+                            <p id="pendingOrders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Revenue</h3>
+                            <p id="totalRevenue">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Orders</h3>
+                        <div id="recentOrders" class="activity-list">
+                            <!-- Recent orders will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="products" class="section">
+                    <h2>My Products</h2>
+                    <div class="section-actions">
+                        <button id="refreshProducts" class="btn btn-secondary">Refresh</button>
+                    </div>
+                    <div id="productsList" class="products-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Add Product Section -->
+                <section id="add-product" class="section">
+                    <h2>Add New Product</h2>
+                    <form id="addProductForm" class="product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productName">Product Name:</label>
+                                <input type="text" id="productName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productPrice">Price ($):</label>
+                                <input type="number" id="productPrice" name="price" step="0.01" min="0" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productStock">Stock Quantity:</label>
+                                <input type="number" id="productStock" name="stockQuantity" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productCategory">Category:</label>
+                                <input type="text" id="productCategory" name="category">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="productDescription">Description:</label>
+                            <textarea id="productDescription" name="description" rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="productImage">Image URL:</label>
+                            <input type="url" id="productImage" name="imageUrl" placeholder="https://example.com/image.jpg">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </form>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders" class="section">
+                    <h2>Orders</h2>
+                    <div class="order-filters">
+                        <label for="orderStatusFilter" class="filter-label">Filter orders by status</label>
+                        <select id="orderStatusFilter" class="filter-select" title="Filter orders by status" aria-label="Filter orders by status">
+                            <option value="">All Status</option>
+                            <option value="assigned">Assigned</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                    </div>
+                    <div id="ordersList" class="orders-table">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Messages Section -->
+                <section id="messages" class="section">
+                    <h2>Messages</h2>
+                    <div class="messages-container">
+                        <div class="conversations-list">
+                            <h4>Conversations</h4>
+                            <div id="conversationsList">
+                                <!-- Conversations will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="messages-view">
+                            <div id="selectedConversation">
+                                <p>Select a conversation to view messages</p>
+                            </div>
+                            <div class="message-compose">
+                                <textarea id="newMessage" placeholder="Type your message..." rows="3"></textarea>
+                                <button id="sendMessageBtn" class="btn btn-primary">Send Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics" class="section">
+                    <h2>Sales Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Sales Overview</h3>
+                            <div id="salesChart" class="chart-placeholder">
+                                <!-- Chart will be implemented here -->
+                                <p>Sales chart visualization</p>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Top Products</h3>
+                            <div id="topProducts" class="top-list">
+                                <!-- Top products will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../js/seller-dashboard.js"></script>
+</body>
+</html>

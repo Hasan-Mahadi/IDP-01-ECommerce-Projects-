@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Dashboard - E-Commerce App</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">E-Commerce - Service</h1>
+            <div class="nav-links">
+                <span id="userWelcome" class="nav-welcome"></span>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <h3>Service Dashboard</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#overview" class="nav-link active" data-section="overview">Overview</a></li>
+                    <li><a href="#orders" class="nav-link" data-section="orders">Order Management</a></li>
+                    <li><a href="#sellers" class="nav-link" data-section="sellers">Seller Management</a></li>
+                    <li><a href="#messages" class="nav-link" data-section="messages">Messages</a></li>
+                    <li><a href="#reports" class="nav-link" data-section="reports">Reports</a></li>
+                </ul>
+            </aside>
+
+            <div class="dashboard-content">
+                <!-- Overview Section -->
+                <section id="overview" class="section active">
+                    <h2>Service Coordinator Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Pending Orders</h3>
+                            <p id="pendingOrders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Approved Orders</h3>
+                            <p id="approvedOrders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Active Sellers</h3>
+                            <p id="activeSellers">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Unread Messages</h3>
+                            <p id="unreadMessages">0</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button id="reviewOrdersBtn" class="btn btn-primary">Review Pending Orders</button>
+                            <button id="manageSellersBtn" class="btn btn-secondary">Manage Sellers</button>
+                            <button id="viewMessagesBtn" class="btn btn-secondary">View Messages</button>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div id="recentActivity" class="activity-list">
+                            <!-- Recent activity will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders" class="section">
+                    <h2>Order Management</h2>
+                    <div class="order-filters">
+                        <label for="orderStatusFilter" class="sr-only">Order status</label>
+                        <select id="orderStatusFilter" class="filter-select" title="Filter orders by status" aria-label="Order status">
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="assigned">Assigned</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="">All Status</option>
+                        </select>
+                        <input type="text" id="orderSearch" placeholder="Search orders..." class="search-input">
+                    </div>
+                    
+                    <div id="ordersList" class="orders-table">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Sellers Section -->
+                <section id="sellers" class="section">
+                    <h2>Seller Management</h2>
+                    <div class="section-actions">
+                        <button id="refreshSellers" class="btn btn-secondary">Refresh</button>
+                    </div>
+                    <div id="sellersList" class="sellers-grid">
+                        <!-- Sellers will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Messages Section -->
+                <section id="messages" class="section">
+                    <h2>Customer & Seller Communications</h2>
+                    <div class="messages-container">
+                        <div class="conversations-list">
+                            <h4>All Conversations</h4>
+                            <div id="conversationsList">
+                                <!-- Conversations will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="messages-view">
+                            <div id="selectedConversation">
+                                <p>Select a conversation to view messages</p>
+                            </div>
+                            <div class="message-compose">
+                                <textarea id="newMessage" placeholder="Type your response..." rows="3"></textarea>
+                                <button id="sendMessageBtn" class="btn btn-primary">Send Response</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="reports" class="section">
+                    <h2>Service Reports</h2>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Order Statistics</h3>
+                            <div id="orderStats" class="stats-list">
+                                <!-- Order statistics will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Performance Metrics</h3>
+                            <div id="performanceMetrics" class="metrics-list">
+                                <!-- Performance metrics will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Action Modal -->
+    <div id="orderActionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Order Actions</h3>
+            <div id="modalContent">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/service-dashboard.js"></script>
+</body>
+</html>
